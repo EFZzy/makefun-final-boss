@@ -14,6 +14,14 @@ import { fileURLToPath } from "node:url";
 
 const NAME = "The Last Silence";
 
+// The bounty requires exactly 1–3 words; this entry is exactly 3.
+// Fail loudly instead of writing an invalid name.
+const wordCount = NAME.trim().split(/\s+/).filter(Boolean).length;
+if (wordCount !== 3) {
+  console.error(`Invalid boss name: expected exactly 3 words, got ${wordCount} in ${JSON.stringify(NAME)}`);
+  process.exit(1);
+}
+
 const primaryDir = process.env.OUTPUT_DIR ?? "/output";
 
 function writeEntry(dir: string): string {
